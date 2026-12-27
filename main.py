@@ -86,11 +86,13 @@ class _Book:
     def note_close(self, close):
         self.closes.append(close)
         if self.ema_fast is None:
-            self.ema_fast = float(close)
-            self.ema_slow = float(close)
+            self.ema_fast = close
+            self.ema_slow = close
         else:
-            self.ema_fast += (close - self.ema_fast) * (2.0 / (FAST_LEN + 1))
-            self.ema_slow += (close - self.ema_slow) * (2.0 / (SLOW_LEN + 1))
+            # Pure integer EMA: ema = (ema * (n-1) + close * 2) // (n + 1)
+            # Equivalent to alpha = 2/(n+1) with integer arithmetic
+            self.ema_fast = (self.ema_fast * FAST_LEN + close * 2) // (FAST_LEN + 2)
+            self.ema_slow = (self.ema_slow * SLOW_LEN + close * 2) // (SLOW_LEN + 2)
 
     def ret_bps(self, n):
         """Return over the last n bars, in basis points (int)."""
