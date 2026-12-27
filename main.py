@@ -89,10 +89,10 @@ class _Book:
             self.ema_fast = close
             self.ema_slow = close
         else:
-            # Pure integer EMA: ema = (ema * (n-1) + close * 2) // (n + 1)
-            # Equivalent to alpha = 2/(n+1) with integer arithmetic
-            self.ema_fast = (self.ema_fast * FAST_LEN + close * 2) // (FAST_LEN + 2)
-            self.ema_slow = (self.ema_slow * SLOW_LEN + close * 2) // (SLOW_LEN + 2)
+            # Pure integer EMA approximating alpha = 2/(n+1)
+            # ema = (ema * (n-1) + close * 2) // (n + 1)
+            self.ema_fast = (self.ema_fast * (FAST_LEN - 1) + close * 2) // (FAST_LEN + 1)
+            self.ema_slow = (self.ema_slow * (SLOW_LEN - 1) + close * 2) // (SLOW_LEN + 1)
 
     def ret_bps(self, n):
         """Return over the last n bars, in basis points (int)."""
